@@ -31,7 +31,6 @@ class UserPrefsService {
   Future<void> saveCurrentStep(int value, {bool force = false}) async {
     final prefs = await SharedPreferences.getInstance();
     final currentStep = prefs.getInt(_keyCurrentStep) ?? 0;
-
     if (force || value > currentStep) {
       await prefs.setInt(_keyCurrentStep, value);
     }
@@ -44,5 +43,16 @@ class UserPrefsService {
 
   Future<void> resetStepsFrom(int stepIndex) async {
     await saveCurrentStep(stepIndex, force: true);
+  }
+
+  Future<void> saveProgressIfNeeded(int stepIndex) async {
+    final currentSavedStep = await getCurrentStep();
+    if (stepIndex >= currentSavedStep) {
+      await saveCurrentStep(stepIndex + 1);
+    }
+  }
+
+  Future<void> resetProgress(int stepIndex) async {
+    await resetStepsFrom(stepIndex);
   }
 }

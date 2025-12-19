@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trilha_universal/core/services/user_prefs_service.dart';
-
-import '../widgets/widgets.dart';
+import 'package:trilha_universal/features/home/widgets/global_menu_with_greeting.dart';
+import 'package:trilha_universal/features/home/widgets/menu_item.dart';
+import 'package:trilha_universal/features/home/widgets/vertical_step_trail.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -30,17 +31,18 @@ class _HomePageState extends State<HomePage> {
     final gender = await _prefs.getGender();
     final savedStep = await _prefs.getCurrentStep();
 
-    final safeStep = savedStep.clamp(0, menuItems.length - 1);
-
     if (!mounted) return;
 
     setState(() {
       _name = name;
       _gender = gender;
-      _currentStep = safeStep;
+      _currentStep = savedStep;
       _loading = false;
     });
   }
+
+  List<MenuItem> get filteredMenuItems =>
+      _gender == null ? [] : getMenuItemsByGender(_gender!);
 
   @override
   Widget build(BuildContext context) {
@@ -49,18 +51,11 @@ class _HomePageState extends State<HomePage> {
       body: SafeArea(
         child: Stack(
           children: [
-            // =====================
-            // Menu + Saudação
-            // =====================
             GlobalMenuWithGreeting(
               configRoute: '/register',
               userName: _name ?? "Amigo",
               gender: _gender,
             ),
-
-            // =====================
-            // Conteúdo Central
-            // =====================
             Center(
               child: _loading
                   ? const CircularProgressIndicator(color: Colors.white)
@@ -68,25 +63,18 @@ class _HomePageState extends State<HomePage> {
                       padding: const EdgeInsets.all(16),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
                         children: [
                           VerticalStepTrail(
-                            steps: menuItems,
+                            steps: filteredMenuItems,
                             currentStep: _currentStep,
-                            onStepTap: (index) async {
-                              context.go(menuItems[index].route);
-                              if (index > _currentStep) {
-                                await _prefs.saveCurrentStep(index);
-                                setState(() => _currentStep = index);
-                              }
+                            onStepTap: (index) {
+                              final item = filteredMenuItems[index];
+                              context.go(item.route, extra: item.stepIndex);
                             },
                           ),
-
                           const SizedBox(height: 24),
-
                           const Text(
-                            "Progresso da sua jornada",
+                            'Progresso da sua jornada',
                             style: TextStyle(
                               fontSize: 16,
                               color: Colors.white70,

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trilha_universal/core/services/user_prefs_service.dart';
+import 'package:trilha_universal/features/home/widgets/menu_item.dart';
 
 class IntellimenPage extends StatelessWidget {
-  const IntellimenPage({super.key});
+  final MenuItem menuItem;
+
+  const IntellimenPage({super.key, required this.menuItem});
 
   @override
   Widget build(BuildContext context) {
@@ -14,16 +17,17 @@ class IntellimenPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('Intellimen', style: TextStyle(fontSize: 24)),
-
+            Text(menuItem.label, style: const TextStyle(fontSize: 24)),
             const SizedBox(height: 20),
 
             ElevatedButton(
               onPressed: () async {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Progresso salvo!')),
+                  const SnackBar(
+                    content: Text('Progresso salvo! Próximo step liberado!'),
+                  ),
                 );
-                await prefs.saveCurrentStep(1);
+                await prefs.saveProgressIfNeeded(menuItem.stepIndex);
               },
               child: const Text('Salvar Progresso'),
             ),
@@ -31,9 +35,9 @@ class IntellimenPage extends StatelessWidget {
             ElevatedButton(
               onPressed: () async {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Progresso resetado!')),
+                  const SnackBar(content: Text('Passos resetados!')),
                 );
-                await prefs.resetStepsFrom(0);
+                await prefs.resetProgress(menuItem.stepIndex);
               },
               child: const Text('Resetar Progresso'),
             ),
