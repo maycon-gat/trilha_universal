@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+class GlobalMenuWithGreeting extends StatelessWidget {
+  final String configRoute;
+  final String? userName;
+  final String? gender;
+
+  const GlobalMenuWithGreeting({
+    super.key,
+    required this.configRoute,
+    this.userName,
+    this.gender,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    String welcomeText = 'Bem-vindo(a) de volta!';
+    if (gender != null) {
+      if (gender == 'Masculino') {
+        welcomeText = 'Bem-vindo de volta!';
+      } else if (gender == 'Feminino') {
+        welcomeText = 'Bem-vinda de volta!';
+      }
+    }
+
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          if (userName != null)
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Olá, $userName 👋',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    welcomeText,
+                    style: const TextStyle(fontSize: 14, color: Colors.white70),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+          IconButton(
+            icon: const Icon(Icons.settings, color: Colors.white),
+            onPressed: () => context.go(configRoute),
+          ),
+        ],
+      ),
+    );
+  }
+}

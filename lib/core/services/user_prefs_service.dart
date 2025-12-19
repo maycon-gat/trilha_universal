@@ -4,6 +4,7 @@ class UserPrefsService {
   static const _keyRegistered = 'user_registered';
   static const _keyName = 'user_name';
   static const _keyGender = 'user_gender';
+  static const _keyCurrentStep = 'current_step';
 
   Future<bool> isRegistered() async {
     final prefs = await SharedPreferences.getInstance();
@@ -25,5 +26,23 @@ class UserPrefsService {
   Future<String?> getGender() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString(_keyGender);
+  }
+
+  Future<void> saveCurrentStep(int value, {bool force = false}) async {
+    final prefs = await SharedPreferences.getInstance();
+    final currentStep = prefs.getInt(_keyCurrentStep) ?? 0;
+
+    if (force || value > currentStep) {
+      await prefs.setInt(_keyCurrentStep, value);
+    }
+  }
+
+  Future<int> getCurrentStep() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt(_keyCurrentStep) ?? 0;
+  }
+
+  Future<void> resetStepsFrom(int stepIndex) async {
+    await saveCurrentStep(stepIndex, force: true);
   }
 }
