@@ -22,12 +22,21 @@ class AppStrings {
   static const String welcomeBackMale = 'Bem-vindo de volta!';
   static const String welcomeBackFemale = 'Bem-vinda de volta!';
 
-  // SnackBar messages
-  static const String progressSavedMessage = 'Progresso salvo! Próximo step liberado!';
-  static const String progressResetMessage = 'Passos resetados!';
-
   // Buttons
   static const String saveProgressButton = 'Salvar Progresso';
   static const String resetProgressButton = 'Resetar Progresso';
   static const String backToHomeButton = 'Voltar para Home';
+  static const String confirmButton = 'Confirmar';
+  static const String cancelButton = 'Cancelar';
+
+  // Dialog titles
+  static const String successTitle = 'Sucesso';
+  static const String confirmationTitle = 'Confirmação';
+
+  // Dialog messages
+  static const String progressSavedMessage = 'Progresso salvo com sucesso! Próximo step liberado!';
+  static const String progressCompletedMessage = 'Parabéns! Você concluiu todos os passos.';
+  static const String confirmSaveProgressMessage = 'Tem certeza que deseja salvar o progresso?';
+  static const String confirmResetProgressMessage = 'Tem certeza que deseja resetar o progresso? Isso invalidará os steps posteriores.';
+  static const String progressResetMessage = 'Progresso resetado com sucesso!';
 }

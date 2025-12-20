@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:trilha_universal/core/constants/app_colors.dart';
 import 'package:trilha_universal/core/constants/app_strings.dart';
 import 'package:trilha_universal/core/services/progress_service.dart';
 import 'package:trilha_universal/core/services/user_prefs_service.dart';
@@ -50,7 +51,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF051025),
+      backgroundColor: AppColors.primary,
       body: SafeArea(
         child: Stack(
           children: [
@@ -61,7 +62,7 @@ class _HomePageState extends State<HomePage> {
             ),
             Center(
               child: _loading
-                  ? const CircularProgressIndicator(color: Colors.white)
+                  ? const CircularProgressIndicator(color: AppColors.textPrimary)
                   : RefreshIndicator(
                       onRefresh: _loadUser,
                       child: SingleChildScrollView(
@@ -83,7 +84,7 @@ class _HomePageState extends State<HomePage> {
                               AppStrings.journeyProgressLabel,
                               style: TextStyle(
                                 fontSize: 16,
-                                color: Colors.white70,
+                                color: AppColors.textSecondary,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),

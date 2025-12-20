@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_strings.dart';
 import '../../../core/services/user_prefs_service.dart';
+import '../../../core/widgets/app_dialogs.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -48,7 +49,7 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   void _submit() async {
-    if (!((_formKey.currentState?.validate()) ?? false)) return;
+    if (!(_formKey.currentState?.validate() ?? false)) return;
 
     await _service.saveUser(
       name: _nameController.text.trim(),
@@ -70,27 +71,14 @@ class _RegisterPageState extends State<RegisterPage> {
         if (_hasUser) {
           if (mounted) context.go('/home');
         } else {
-          final messenger = ScaffoldMessenger.of(context);
-          messenger.clearMaterialBanners();
-
-          messenger.showMaterialBanner(
-            MaterialBanner(
-              backgroundColor: Colors.red.shade700,
-              content: const Text(
-                AppStrings.registrationIncompleteMessage,
-                style: TextStyle(color: Colors.white),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => messenger.hideCurrentMaterialBanner(),
-                  child: const Text(
-                    AppStrings.okButton,
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ),
-              ],
-            ),
-          );
+          if (mounted) {
+            AppAlertDialog.show(
+              context,
+              title: AppStrings.confirmationTitle,
+              message: AppStrings.registrationIncompleteMessage,
+              buttonText: AppStrings.okButton,
+            );
+          }
         }
       },
       child: Scaffold(

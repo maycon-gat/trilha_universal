@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:trilha_universal/core/constants/app_colors.dart';
 import 'menu_item.dart';
 
 class VerticalStepTrail extends StatelessWidget {
@@ -38,13 +39,7 @@ class VerticalStepTrail extends StatelessWidget {
                   width: 120,
                   height: 80,
                   decoration: BoxDecoration(
-                    color: available
-                        ? (active
-                              ? Colors.blue
-                              : completed
-                              ? Colors.green
-                              : Colors.blue)
-                        : Colors.grey[800],
+                    color: completed ? AppColors.stepCompleted : AppColors.stepBlocked,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: ClipRRect(
@@ -55,8 +50,8 @@ class VerticalStepTrail extends StatelessWidget {
                               Colors.transparent,
                               BlendMode.multiply,
                             )
-                          : const ColorFilter.mode(
-                              Colors.grey,
+                          : ColorFilter.mode(
+                              AppColors.stepBlocked,
                               BlendMode.saturation,
                             ),
                       child: Image.asset(item.image, fit: BoxFit.fill),
@@ -69,7 +64,7 @@ class VerticalStepTrail extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
-                    color: available ? Colors.white70 : Colors.grey[400],
+                    color: available ? AppColors.textSecondary : AppColors.textDisabled,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -82,10 +77,10 @@ class VerticalStepTrail extends StatelessWidget {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: completed
-                            ? [Colors.green, Colors.green]
+                            ? [AppColors.stepCompleted, AppColors.stepCompleted]
                             : active
-                            ? [Colors.green, Colors.grey[800]!]
-                            : [Colors.grey[800]!, Colors.grey[800]!],
+                            ? [AppColors.stepCompleted, AppColors.stepBlocked]
+                            : [AppColors.stepBlocked, AppColors.stepBlocked],
                       ),
                     ),
                   ),
