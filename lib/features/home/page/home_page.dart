@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:trilha_universal/core/constants/app_strings.dart';
+import 'package:trilha_universal/core/services/progress_service.dart';
 import 'package:trilha_universal/core/services/user_prefs_service.dart';
 import 'package:trilha_universal/features/home/widgets/global_menu_with_greeting.dart';
 import 'package:trilha_universal/features/home/widgets/menu_item.dart';
@@ -14,6 +16,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _prefs = UserPrefsService();
+  final _progress = ProgressService();
 
   String? _name;
   String? _gender;
@@ -29,7 +32,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _loadUser() async {
     final name = await _prefs.getName();
     final gender = await _prefs.getGender();
-    final savedStep = await _prefs.getCurrentStep();
+    final savedStep = await _progress.getCurrentStep();
 
     if (!mounted) return;
 
@@ -53,35 +56,39 @@ class _HomePageState extends State<HomePage> {
           children: [
             GlobalMenuWithGreeting(
               configRoute: '/register',
-              userName: _name ?? "Amigo",
+              userName: _name ?? "",
               gender: _gender,
             ),
             Center(
               child: _loading
                   ? const CircularProgressIndicator(color: Colors.white)
-                  : SingleChildScrollView(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          VerticalStepTrail(
-                            steps: filteredMenuItems,
-                            currentStep: _currentStep,
-                            onStepTap: (index) {
-                              final item = filteredMenuItems[index];
-                              context.go(item.route, extra: item.stepIndex);
-                            },
-                          ),
-                          const SizedBox(height: 24),
-                          const Text(
-                            'Progresso da sua jornada',
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.white70,
-                              fontWeight: FontWeight.w500,
+                  : RefreshIndicator(
+                      onRefresh: _loadUser,
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            VerticalStepTrail(
+                              steps: filteredMenuItems,
+                              currentStep: _currentStep,
+                              onStepTap: (index) {
+                                if (!context.mounted) return;
+                                final item = filteredMenuItems[index];
+                                context.push(item.route, extra: item.stepIndex);
+                              },
                             ),
-                          ),
-                        ],
+                            const SizedBox(height: 24),
+                            const Text(
+                              AppStrings.journeyProgressLabel,
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.white70,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
             ),

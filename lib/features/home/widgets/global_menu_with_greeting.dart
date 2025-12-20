@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:trilha_universal/core/constants/app_strings.dart';
 
 class GlobalMenuWithGreeting extends StatelessWidget {
   final String configRoute;
@@ -15,12 +16,12 @@ class GlobalMenuWithGreeting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String welcomeText = 'Bem-vindo(a) de volta!';
+    String welcomeText = AppStrings.welcomeBack;
     if (gender != null) {
-      if (gender == 'Masculino') {
-        welcomeText = 'Bem-vindo de volta!';
-      } else if (gender == 'Feminino') {
-        welcomeText = 'Bem-vinda de volta!';
+      if (gender == AppStrings.maleOption) {
+        welcomeText = AppStrings.welcomeBackMale;
+      } else if (gender == AppStrings.femaleOption) {
+        welcomeText = AppStrings.welcomeBackFemale;
       }
     }
 

@@ -30,3 +30,7 @@ flutter_icons:
   android: true
   ios: true
   image_path: assets/icon/app_icon.png
+  # Generate adaptive icons for Android. Foreground should be a transparent
+  # image with the white dove; background can be an image or a solid color.
+  adaptive_icon_background: assets/icon/app_icon.png
+  adaptive_icon_foreground: assets/icon/app_icon.png

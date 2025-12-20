@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/constants/app_strings.dart';
 import '../../../core/services/user_prefs_service.dart';
 
 class RegisterPage extends StatefulWidget {
@@ -40,15 +41,23 @@ class _RegisterPageState extends State<RegisterPage> {
     _loadUser();
   }
 
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
   void _submit() async {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
+    if (!((_formKey.currentState?.validate()) ?? false)) return;
 
     await _service.saveUser(
       name: _nameController.text.trim(),
       gender: _gender!,
     );
 
-    if (mounted) context.go('/home');
+    if (mounted) {
+      context.go('/home');
+    }
   }
 
   @override
@@ -59,7 +68,7 @@ class _RegisterPageState extends State<RegisterPage> {
         if (didPop) return;
 
         if (_hasUser) {
-          context.go('/home');
+          if (mounted) context.go('/home');
         } else {
           final messenger = ScaffoldMessenger.of(context);
           messenger.clearMaterialBanners();
@@ -68,14 +77,14 @@ class _RegisterPageState extends State<RegisterPage> {
             MaterialBanner(
               backgroundColor: Colors.red.shade700,
               content: const Text(
-                'Complete o cadastro para continuar',
+                AppStrings.registrationIncompleteMessage,
                 style: TextStyle(color: Colors.white),
               ),
               actions: [
                 TextButton(
                   onPressed: () => messenger.hideCurrentMaterialBanner(),
                   child: const Text(
-                    'OK',
+                    AppStrings.okButton,
                     style: TextStyle(color: Colors.white),
                   ),
                 ),
@@ -85,7 +94,7 @@ class _RegisterPageState extends State<RegisterPage> {
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Cadastro')),
+        appBar: AppBar(title: const Text(AppStrings.registerTitle)),
         body: Padding(
           padding: const EdgeInsets.all(16),
           child: Form(
@@ -95,20 +104,22 @@ class _RegisterPageState extends State<RegisterPage> {
                 TextFormField(
                   controller: _nameController,
                   decoration: const InputDecoration(
-                    labelText: 'Nome',
+                    labelText: AppStrings.nameLabel,
                     border: OutlineInputBorder(),
                   ),
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(
-                      RegExp(r"[A-Za-zÀ-ÖØ-öø-ÿ\s]"),
+                      // Aceita letras Unicode (inclui acentos e idiomas), espaço, hífen e apóstrofo
+                      RegExp(r"[\p{L}\s'-]", unicode: true),
                     ),
                   ],
                   validator: (value) {
                     final text = value?.trim() ?? '';
-                    if (text.isEmpty) return 'Informe seu nome';
-                    if (text.length < 2) return 'Nome muito curto';
-                    final regex = RegExp(r"^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$");
-                    if (!regex.hasMatch(text)) return 'Digite apenas letras';
+                    if (text.isEmpty) return AppStrings.nameEmptyError;
+                    if (text.length < 2) return AppStrings.nameShortError;
+                    // Valida: apenas letras Unicode, espaço, hífen e apóstrofo
+                    final regex = RegExp(r"^[\p{L}\s'-]+$", unicode: true);
+                    if (!regex.hasMatch(text)) return AppStrings.nameInvalidError;
                     return null;
                   },
                 ),
@@ -116,29 +127,29 @@ class _RegisterPageState extends State<RegisterPage> {
                 DropdownButtonFormField<String>(
                   initialValue: _gender,
                   decoration: const InputDecoration(
-                    labelText: 'Sexo',
+                    labelText: AppStrings.genderLabel,
                     border: OutlineInputBorder(),
                   ),
                   items: const [
                     DropdownMenuItem(
-                      value: 'Masculino',
-                      child: Text('Masculino'),
+                      value: AppStrings.maleOption,
+                      child: Text(AppStrings.maleOption),
                     ),
                     DropdownMenuItem(
-                      value: 'Feminino',
-                      child: Text('Feminino'),
+                      value: AppStrings.femaleOption,
+                      child: Text(AppStrings.femaleOption),
                     ),
                   ],
                   onChanged: (value) => setState(() => _gender = value),
                   validator: (value) =>
-                      value == null ? 'Selecione o sexo' : null,
+                      value == null ? AppStrings.genderSelectError : null,
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: _submit,
-                    child: const Text('Continuar'),
+                    child: const Text(AppStrings.continueButton),
                   ),
                 ),
               ],
