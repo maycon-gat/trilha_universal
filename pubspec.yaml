@@ -13,6 +13,7 @@ dependencies:
   go_router: ^14.6.2
   cupertino_icons: ^1.0.8
   shared_preferences: ^2.3.2
+  flutter_native_splash: ^2.4.0
 
 dev_dependencies:
   flutter_test:
@@ -30,7 +31,12 @@ flutter_icons:
   android: true
   ios: true
   image_path: assets/icon/app_icon.png
-  # Generate adaptive icons for Android. Foreground should be a transparent
-  # image with the white dove; background can be an image or a solid color.
   adaptive_icon_background: assets/icon/app_icon.png
   adaptive_icon_foreground: assets/icon/app_icon.png
+
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/icon/app_icon.png
+  android_12:
+    image: assets/icon/app_icon.png
+    icon_background_color: "#FFFFFF"
