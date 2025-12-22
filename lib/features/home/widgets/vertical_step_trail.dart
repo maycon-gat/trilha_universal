@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-
 import 'package:trilha_universal/core/constants/app_colors.dart';
+
 import 'menu_item.dart';
 
 class VerticalStepTrail extends StatelessWidget {
@@ -39,7 +39,9 @@ class VerticalStepTrail extends StatelessWidget {
                   width: 120,
                   height: 80,
                   decoration: BoxDecoration(
-                    color: completed ? AppColors.stepCompleted : AppColors.stepBlocked,
+                    color: completed
+                        ? AppColors.stepCompleted
+                        : AppColors.stepBlocked,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: ClipRRect(
@@ -58,16 +60,19 @@ class VerticalStepTrail extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 Text(
                   item.label,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
-                    color: available ? AppColors.textSecondary : AppColors.textDisabled,
+                    color: available
+                        ? AppColors.textSecondary
+                        : AppColors.textDisabled,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
+                const SizedBox(height: 10),
                 if (item != steps.last)
                   Container(
                     width: 4,

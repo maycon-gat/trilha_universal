@@ -60,9 +60,12 @@ class _HomePageState extends State<HomePage> {
               userName: _name ?? "",
               gender: _gender,
             ),
+
             Center(
               child: _loading
-                  ? const CircularProgressIndicator(color: AppColors.textPrimary)
+                  ? const CircularProgressIndicator(
+                      color: AppColors.textPrimary,
+                    )
                   : RefreshIndicator(
                       onRefresh: _loadUser,
                       child: SingleChildScrollView(
@@ -79,19 +82,28 @@ class _HomePageState extends State<HomePage> {
                                 context.push(item.route, extra: item.stepIndex);
                               },
                             ),
-                            const SizedBox(height: 24),
-                            const Text(
-                              AppStrings.journeyProgressLabel,
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: AppColors.textSecondary,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                            const SizedBox(height: 100),
                           ],
                         ),
                       ),
                     ),
+            ),
+
+            Positioned(
+              bottom: 16,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: Text(
+                  AppStrings.journeyProgressLabel,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
             ),
           ],
         ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:trilha_universal/core/constants/app_colors.dart';
 import 'package:trilha_universal/core/constants/app_strings.dart';
 
-/// Diálogo de aviso/mensagem bonito
+/// Diálogo de aviso
 class AppAlertDialog extends StatelessWidget {
   final String title;
   final String message;

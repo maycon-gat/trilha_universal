@@ -31,12 +31,12 @@ flutter_icons:
   android: true
   ios: true
   image_path: assets/icon/app_icon.png
-  adaptive_icon_background: assets/icon/app_icon.png
+  adaptive_icon_background: "#0A6EDB"
   adaptive_icon_foreground: assets/icon/app_icon.png
 
 flutter_native_splash:
-  color: "#FFFFFF"
+  color: "#0A6EDB"
   image: assets/icon/app_icon.png
   android_12:
     image: assets/icon/app_icon.png
-    icon_background_color: "#FFFFFF"
+    icon_background_color: "#0A6EDB"
