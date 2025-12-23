@@ -23,9 +23,9 @@ class AppStrings {
   static const String welcomeBackFemale = 'Bem-vinda de volta!';
 
   // Buttons
-  static const String saveProgressButton = 'Salvar Progresso';
-  static const String resetProgressButton = 'Resetar Progresso';
-  static const String backToHomeButton = 'Voltar para Home';
+  static const String saveProgressButton = 'Salvar';
+  static const String resetProgressButton = 'Resetar';
+  static const String backToHomeButton = 'Voltar';
   static const String confirmButton = 'Confirmar';
   static const String cancelButton = 'Cancelar';
 

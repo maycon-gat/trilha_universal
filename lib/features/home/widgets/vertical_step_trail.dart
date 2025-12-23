@@ -65,11 +65,9 @@ class VerticalStepTrail extends StatelessWidget {
                   item.label,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 12,
                     color: available
-                        ? AppColors.textSecondary
+                        ? AppColors.textPrimary
                         : AppColors.textDisabled,
-                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 const SizedBox(height: 10),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:trilha_universal/core/constants/app_strings.dart';
 import 'package:trilha_universal/core/constants/app_colors.dart';
+import 'package:trilha_universal/core/constants/app_strings.dart';
 
 class GlobalMenuWithGreeting extends StatelessWidget {
   final String configRoute;
@@ -39,24 +39,20 @@ class GlobalMenuWithGreeting extends StatelessWidget {
                 children: [
                   Text(
                     'Olá, $userName 👋',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
-                    ),
                     overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 20),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    welcomeText,
-                    style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  Text(welcomeText, overflow: TextOverflow.ellipsis),
                 ],
               ),
             ),
           IconButton(
-            icon: const Icon(Icons.settings, color: AppColors.textPrimary),
+            icon: const Icon(
+              Icons.settings,
+              color: AppColors.textPrimary,
+              size: 30,
+            ),
             onPressed: () => context.go(configRoute),
           ),
         ],

@@ -51,7 +51,6 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primary,
       body: SafeArea(
         child: Stack(
           children: [
@@ -97,11 +96,6 @@ class _HomePageState extends State<HomePage> {
                 child: Text(
                   AppStrings.journeyProgressLabel,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w500,
-                  ),
                 ),
               ),
             ),

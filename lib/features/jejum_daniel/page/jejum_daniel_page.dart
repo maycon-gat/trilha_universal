@@ -10,14 +10,12 @@ class JejumDanielPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(menuItem.label, style: const TextStyle(fontSize: 24)),
-            const SizedBox(height: 20),
-            ProgressActionButtons(stepIndex: menuItem.stepIndex),
-          ],
+      appBar: AppBar(title: Text(menuItem.label)),
+      body: Center(child: Text('Conteúdo da página')),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: ProgressActionButtons(stepIndex: menuItem.stepIndex),
         ),
       ),
     );

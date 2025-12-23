@@ -18,46 +18,44 @@ class AppAlertDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      backgroundColor: AppColors.dialogBackgroundColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      backgroundColor: AppColors.primary,
       title: Text(
         title,
-        style: const TextStyle(
-          color: AppColors.textPrimary,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
+        style: const TextStyle(color: AppColors.dialogTitleColor, fontSize: 20),
+        textAlign: TextAlign.center,
+      ),
+      content: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        child: Text(
+          message,
+          style: const TextStyle(
+            color: AppColors.dialogContentColor,
+            fontSize: 16,
+          ),
+          textAlign: TextAlign.center,
         ),
       ),
-      content: Text(
-        message,
-        style: const TextStyle(
-          color: AppColors.textSecondary,
-          fontSize: 16,
-        ),
-      ),
+      actionsAlignment: MainAxisAlignment.center,
       actions: [
         ElevatedButton(
           onPressed: () => Navigator.of(context).pop(),
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.accent,
+            backgroundColor: AppColors.dialogAccentColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           ),
           child: Text(
             buttonText ?? AppStrings.okButton,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(color: AppColors.textPrimary, fontSize: 16),
           ),
         ),
       ],
     );
   }
 
-  /// Mostra o diálogo
   static Future<void> show(
     BuildContext context, {
     required String title,
@@ -93,30 +91,35 @@ class AppConfirmDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      backgroundColor: AppColors.dialogBackgroundColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      backgroundColor: AppColors.primary,
       title: Text(
         title,
-        style: const TextStyle(
-          color: AppColors.textPrimary,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
+        style: const TextStyle(color: AppColors.dialogTitleColor, fontSize: 20),
+        textAlign: TextAlign.center,
+      ),
+      content: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        child: Text(
+          message,
+          style: const TextStyle(
+            color: AppColors.dialogContentColor,
+            fontSize: 16,
+          ),
+          textAlign: TextAlign.center,
         ),
       ),
-      content: Text(
-        message,
-        style: const TextStyle(
-          color: AppColors.textSecondary,
-          fontSize: 16,
-        ),
-      ),
+      actionsAlignment: MainAxisAlignment.spaceEvenly,
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          ),
           child: Text(
             cancelText ?? 'Cancelar',
             style: const TextStyle(
-              color: AppColors.textSecondary,
+              color: AppColors.dialogCancelColor,
               fontSize: 16,
             ),
           ),
@@ -124,25 +127,21 @@ class AppConfirmDialog extends StatelessWidget {
         ElevatedButton(
           onPressed: () => Navigator.of(context).pop(true),
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.danger,
+            backgroundColor: AppColors.dialogAccentColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           ),
           child: Text(
             confirmText ?? 'Confirmar',
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(color: AppColors.textPrimary, fontSize: 16),
           ),
         ),
       ],
     );
   }
 
-  /// Mostra o diálogo e retorna true se confirmado
   static Future<bool> show(
     BuildContext context, {
     required String title,

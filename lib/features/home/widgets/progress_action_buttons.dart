@@ -23,12 +23,15 @@ class ProgressActionButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     final progress = ProgressService();
 
-    return Column(
+    return Wrap(
+      alignment: WrapAlignment.center, // centraliza os botões
+      spacing: 8, // Espaço horizontal entre os botões
+      runSpacing: 8, // Espaço vertical quando quebra a linha
       children: [
         ElevatedButton(
           onPressed: () async {
             if (!context.mounted) return;
-            
+
             final confirmed = await AppConfirmDialog.show(
               context,
               title: AppStrings.confirmationTitle,
@@ -41,8 +44,14 @@ class ProgressActionButtons extends StatelessWidget {
               await progress.saveProgressIfNeeded(stepIndex);
 
               final gender = await UserPrefsService().getGender();
-              final menuItems = gender == null ? <MenuItem>[] : getMenuItemsByGender(gender);
-              final maxStepIndex = menuItems.isEmpty ? -1 : menuItems.map((m) => m.stepIndex).reduce((a, b) => a > b ? a : b);
+              final menuItems = gender == null
+                  ? <MenuItem>[]
+                  : getMenuItemsByGender(gender);
+              final maxStepIndex = menuItems.isEmpty
+                  ? -1
+                  : menuItems
+                        .map((m) => m.stepIndex)
+                        .reduce((a, b) => a > b ? a : b);
 
               final message = (stepIndex == maxStepIndex)
                   ? AppStrings.progressCompletedMessage
@@ -56,7 +65,7 @@ class ProgressActionButtons extends StatelessWidget {
                   buttonText: AppStrings.okButton,
                 );
               }
-              
+
               if (context.mounted) {
                 await Future.delayed(const Duration(milliseconds: 300));
                 if (context.mounted) context.replace('/home');
@@ -65,11 +74,10 @@ class ProgressActionButtons extends StatelessWidget {
           },
           child: const Text(AppStrings.saveProgressButton),
         ),
-        const SizedBox(height: 8),
         ElevatedButton(
           onPressed: () async {
             if (!context.mounted) return;
-            
+
             final confirmed = await AppConfirmDialog.show(
               context,
               title: AppStrings.confirmationTitle,
@@ -88,7 +96,7 @@ class ProgressActionButtons extends StatelessWidget {
                   buttonText: AppStrings.okButton,
                 );
               }
-              
+
               if (context.mounted) {
                 await Future.delayed(const Duration(milliseconds: 300));
                 if (context.mounted) context.replace('/home');
@@ -97,7 +105,6 @@ class ProgressActionButtons extends StatelessWidget {
           },
           child: const Text(AppStrings.resetProgressButton),
         ),
-        const SizedBox(height: 8),
         ElevatedButton(
           onPressed: () => _navigateBack(context),
           child: const Text(AppStrings.backToHomeButton),

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../core/constants/app_strings.dart';
-import '../../../core/services/user_prefs_service.dart';
-import '../../../core/widgets/app_dialogs.dart';
+import 'package:trilha_universal/core/constants/app_colors.dart';
+import 'package:trilha_universal/core/constants/app_strings.dart';
+import 'package:trilha_universal/core/services/user_prefs_service.dart';
+import 'package:trilha_universal/core/widgets/app_dialogs.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -17,9 +17,7 @@ class _RegisterPageState extends State<RegisterPage> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   String? _gender;
-
   final _service = UserPrefsService();
-
   bool _hasUser = false;
 
   Future<void> _loadUser() async {
@@ -93,11 +91,9 @@ class _RegisterPageState extends State<RegisterPage> {
                   controller: _nameController,
                   decoration: const InputDecoration(
                     labelText: AppStrings.nameLabel,
-                    border: OutlineInputBorder(),
                   ),
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(
-                      // Aceita letras Unicode (inclui acentos e idiomas), espaço, hífen e apóstrofo
                       RegExp(r"[\p{L}\s'-]", unicode: true),
                     ),
                   ],
@@ -105,9 +101,10 @@ class _RegisterPageState extends State<RegisterPage> {
                     final text = value?.trim() ?? '';
                     if (text.isEmpty) return AppStrings.nameEmptyError;
                     if (text.length < 2) return AppStrings.nameShortError;
-                    // Valida: apenas letras Unicode, espaço, hífen e apóstrofo
                     final regex = RegExp(r"^[\p{L}\s'-]+$", unicode: true);
-                    if (!regex.hasMatch(text)) return AppStrings.nameInvalidError;
+                    if (!regex.hasMatch(text)) {
+                      return AppStrings.nameInvalidError;
+                    }
                     return null;
                   },
                 ),
@@ -116,8 +113,8 @@ class _RegisterPageState extends State<RegisterPage> {
                   initialValue: _gender,
                   decoration: const InputDecoration(
                     labelText: AppStrings.genderLabel,
-                    border: OutlineInputBorder(),
                   ),
+                  dropdownColor: AppColors.dropdownBackgroundColor,
                   items: const [
                     DropdownMenuItem(
                       value: AppStrings.maleOption,

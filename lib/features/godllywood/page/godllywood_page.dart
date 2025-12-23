@@ -10,15 +10,17 @@ class GodllywoodPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(menuItem.label, style: const TextStyle(fontSize: 24)),
-            const SizedBox(height: 20),
-            ProgressActionButtons(stepIndex: menuItem.stepIndex),
-          ],
-        ),
+      appBar: AppBar(title: Text(menuItem.label)),
+      body: Column(
+        children: [
+          Expanded(child: Center(child: Text('Conteúdo da página'))),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: ProgressActionButtons(stepIndex: menuItem.stepIndex),
+            ),
+          ),
+        ],
       ),
     );
   }
