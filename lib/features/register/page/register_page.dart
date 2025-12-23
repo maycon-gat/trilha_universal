@@ -72,7 +72,7 @@ class _RegisterPageState extends State<RegisterPage> {
           if (mounted) {
             AppAlertDialog.show(
               context,
-              title: AppStrings.confirmationTitle,
+              title: AppStrings.warningTitle,
               message: AppStrings.registrationIncompleteMessage,
               buttonText: AppStrings.okButton,
             );

@@ -4,7 +4,7 @@ import 'package:trilha_universal/core/constants/app_strings.dart';
 import 'package:trilha_universal/core/services/progress_service.dart';
 import 'package:trilha_universal/core/services/user_prefs_service.dart';
 import 'package:trilha_universal/core/widgets/app_dialogs.dart';
-import 'package:trilha_universal/features/home/widgets/menu_item.dart';
+import 'package:trilha_universal/core/widgets/menu_item.dart';
 
 class ProgressActionButtons extends StatelessWidget {
   final int stepIndex;

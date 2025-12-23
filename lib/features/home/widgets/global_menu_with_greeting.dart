@@ -4,16 +4,10 @@ import 'package:trilha_universal/core/constants/app_colors.dart';
 import 'package:trilha_universal/core/constants/app_strings.dart';
 
 class GlobalMenuWithGreeting extends StatelessWidget {
-  final String configRoute;
   final String? userName;
   final String? gender;
 
-  const GlobalMenuWithGreeting({
-    super.key,
-    required this.configRoute,
-    this.userName,
-    this.gender,
-  });
+  const GlobalMenuWithGreeting({super.key, this.userName, this.gender});
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +47,7 @@ class GlobalMenuWithGreeting extends StatelessWidget {
               color: AppColors.textPrimary,
               size: 30,
             ),
-            onPressed: () => context.go(configRoute),
+            onPressed: () => context.go('/register'),
           ),
         ],
       ),

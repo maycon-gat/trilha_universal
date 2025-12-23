@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trilha_universal/core/constants/app_colors.dart';
-import 'package:trilha_universal/core/constants/app_strings.dart';
 import 'package:trilha_universal/core/services/progress_service.dart';
 import 'package:trilha_universal/core/services/user_prefs_service.dart';
+import 'package:trilha_universal/core/widgets/menu_item.dart';
 import 'package:trilha_universal/features/home/widgets/global_menu_with_greeting.dart';
-import 'package:trilha_universal/features/home/widgets/menu_item.dart';
 import 'package:trilha_universal/features/home/widgets/vertical_step_trail.dart';
 
 class HomePage extends StatefulWidget {
@@ -52,55 +51,60 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Stack(
-          children: [
-            GlobalMenuWithGreeting(
-              configRoute: '/register',
-              userName: _name ?? "",
-              gender: _gender,
-            ),
+        child: _loading
+            ? const Center(
+                child: CircularProgressIndicator(color: AppColors.textPrimary),
+              )
+            : CustomScrollView(
+                slivers: [
+                  /// =========================
+                  /// SLIVER APP BAR COLAPSÁVEL
+                  /// =========================
+                  SliverAppBar(
+                    pinned: true,
+                    floating: false,
+                    expandedHeight: 100,
+                    automaticallyImplyLeading: false,
+                    elevation: 0,
+                    backgroundColor: AppColors.primaryBackgroundColor,
 
-            Center(
-              child: _loading
-                  ? const CircularProgressIndicator(
-                      color: AppColors.textPrimary,
-                    )
-                  : RefreshIndicator(
-                      onRefresh: _loadUser,
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            VerticalStepTrail(
-                              steps: filteredMenuItems,
-                              currentStep: _currentStep,
-                              onStepTap: (index) {
-                                if (!context.mounted) return;
-                                final item = filteredMenuItems[index];
-                                context.push(item.route, extra: item.stepIndex);
-                              },
-                            ),
-                            const SizedBox(height: 100),
-                          ],
+                    flexibleSpace: FlexibleSpaceBar(
+                      collapseMode: CollapseMode.pin,
+                      background: Align(
+                        alignment: Alignment.bottomLeft,
+                        child: GlobalMenuWithGreeting(
+                          userName: _name ?? '',
+                          gender: _gender,
                         ),
                       ),
                     ),
-            ),
+                  ),
 
-            Positioned(
-              bottom: 16,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: Text(
-                  AppStrings.journeyProgressLabel,
-                  textAlign: TextAlign.center,
-                ),
+                  /// =========================
+                  /// CONTEÚDO ROLÁVEL
+                  /// =========================
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.all(5.0),
+                      child: Align(
+                        alignment: Alignment.topCenter,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 500),
+                          child: VerticalStepTrail(
+                            steps: filteredMenuItems,
+                            currentStep: _currentStep,
+                            onStepTap: (index) {
+                              if (!context.mounted) return;
+                              final item = filteredMenuItems[index];
+                              context.push(item.route, extra: item.stepIndex);
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }

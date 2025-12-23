@@ -102,7 +102,7 @@ class AppWidget extends StatelessWidget {
           foregroundColor: AppColors.textPrimary,
           titleTextStyle: TextStyle(
             color: AppColors.textPrimary,
-            fontSize: 26,
+            fontSize: 22,
             fontWeight: FontWeight.bold,
           ),
           centerTitle: true,
